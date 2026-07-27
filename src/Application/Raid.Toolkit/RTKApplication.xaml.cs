@@ -93,7 +93,7 @@ partial class RTKApplication : Application
 	protected override async void OnLaunched(LaunchActivatedEventArgs args)
 	{
 		await Host.StartAsync();
-		Model.OnLaunched();
+		await Model.OnLaunched();
 	}
 
 	internal void OnActivated(StartupOptions options)

@@ -11,9 +11,9 @@
     <Import Project="$(BuildTargetProps)" />
 
     <ItemGroup>
-        <PackageReference Include="il2cpptoolkit.common" Version="2.0.134-alpha" />
-        <PackageReference Include="il2cpptoolkit.metadata" Version="2.0.134-alpha" />
-        <PackageReference Include="il2cpptoolkit.runtime" Version="2.0.134-alpha" />
+        <PackageReference Include="il2cpptoolkit.common" Version="2.1.1-alpha" />
+        <PackageReference Include="il2cpptoolkit.metadata" Version="2.1.1-alpha" />
+        <PackageReference Include="il2cpptoolkit.runtime" Version="2.1.1-alpha" />
         <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="6.0.0" />
     </ItemGroup>
 

@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 
@@ -41,6 +43,9 @@ public class PlariumPlayAdapter
 	private const string kGameStoragePath = @"gamestorage.gsfn";
 	private const string kGameSubpath = @"StandaloneApps";
 	private const string kPlariumPlayExeSubPath = @"PlariumPlay.exe";
+	private const string kCurrentBuildSubpath = @"build";
+	private const string kGameAssemblySubpath = @"GameAssembly.dll";
+	private const string kMetadataSubpath = @"Raid_Data\il2cpp_data\Metadata\global-metadata.dat";
 
 	private readonly GameStorage? m_gameStorage;
 
@@ -61,7 +66,8 @@ public class PlariumPlayAdapter
 			gameInfo = null;
 			return false;
 		}
-		if (entry?.InstalledGames.TryGetValue(gameName, out string? version) != true)
+		if (entry?.InstalledGames.TryGetValue(gameName, out string? version) != true
+			|| string.IsNullOrWhiteSpace(version))
 		{
 			gameInfo = null;
 			return false;
@@ -74,13 +80,50 @@ public class PlariumPlayAdapter
 		}
 
 		string defaultInstallDir = Path.Combine(m_installDir, kGameSubpath);
-		gameInfo = new GameInfo
-		{
-			InstallPath = Path.Combine(entry.InstallationPath ?? defaultInstallDir, gameName),
-			Name = gameName,
-			Version = version,
-			PlariumPlayPath = Path.Combine(m_installDir, kPlariumPlayExeSubPath)
-		};
+		string gameRoot = Path.Combine(entry.InstallationPath ?? defaultInstallDir, gameName);
+		gameInfo = ResolveGameInstallation(gameRoot, version, GetProductVersion);
+		if (gameInfo == null)
+			return false;
+
+		gameInfo.Name = gameName;
+		gameInfo.PlariumPlayPath = Path.Combine(m_installDir, kPlariumPlayExeSubPath);
 		return true;
+	}
+
+	internal static GameInfo? ResolveGameInstallation(
+		string gameRoot,
+		string storageVersion,
+		Func<string, string?> productVersionReader)
+	{
+		string currentBuildPath = Path.Combine(gameRoot, kCurrentBuildSubpath);
+		string legacyBuildPath = Path.Combine(gameRoot, storageVersion);
+		string? buildPath = HasGameFiles(currentBuildPath)
+			? currentBuildPath
+			: HasGameFiles(legacyBuildPath)
+				? legacyBuildPath
+				: null;
+		if (buildPath == null)
+			return null;
+
+		string executablePath = Path.Combine(buildPath, "Raid.exe");
+		string version = productVersionReader(executablePath) ?? storageVersion;
+		return new GameInfo
+		{
+			InstallPath = buildPath,
+			Version = version,
+		};
+	}
+
+	private static bool HasGameFiles(string buildPath)
+	{
+		return File.Exists(Path.Combine(buildPath, kGameAssemblySubpath))
+			&& File.Exists(Path.Combine(buildPath, kMetadataSubpath));
+	}
+
+	private static string? GetProductVersion(string executablePath)
+	{
+		if (!File.Exists(executablePath))
+			return null;
+		return FileVersionInfo.GetVersionInfo(executablePath).ProductVersion;
 	}
 }

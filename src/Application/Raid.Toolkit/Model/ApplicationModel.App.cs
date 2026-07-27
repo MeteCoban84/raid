@@ -12,7 +12,7 @@ namespace Raid.Toolkit.Model;
 public interface IApplicationModel
 {
 	void OnActivated(StartupOptions options);
-	void OnLaunched();
+	Task OnLaunched();
 	Task WaitForStop();
 	void Restart(bool postUpdate, bool asAdmin = false, IWin32Window? owner = null);
 	void Exit();
@@ -36,13 +36,22 @@ public partial class ApplicationModel : AsyncObservable, IApplicationModel
 		Logger = logger;
 	}
 
-	public async void OnLaunched()
+	public async Task OnLaunched()
 	{
 		MainWindow = ActivatorUtilities.CreateInstance<MainWindow>(ServiceProvider);
 
-		await ModelLoader.BuildAndLoad(Array.Empty<Regex>(), Path.Join(Path.GetDirectoryName(Environment.ProcessPath), "bin"));
-
-		await PackageWorkerManager.StartExtensions();
+		try
+		{
+			await ModelLoader.BuildAndLoad(
+				Array.Empty<Regex>(),
+				Path.Join(Path.GetDirectoryName(Environment.ProcessPath), "bin"));
+			await PackageWorkerManager.StartExtensions();
+		}
+		catch (Exception ex)
+		{
+			Logger.LogError(ex, "Application startup stopped because the Raid model could not be loaded.");
+			return;
+		}
 
 		while (ActivationRequests.TryDequeue(out StartupOptions? options))
 			DoActivation(options);

@@ -99,7 +99,7 @@ public class ModelLoader : IModelLoader
 		catch (Exception ex)
 		{
 			Logger?.LogError(ex, "Failed to load interop assembly");
-			Raise(new(ModelLoaderState.Error));
+			Raise(new(ModelLoaderState.Error, errorMessage: GetUserFacingError(ex)));
 			throw;
 		}
 	}
@@ -161,9 +161,25 @@ public class ModelLoader : IModelLoader
 		catch (Exception ex)
 		{
 			Logger?.LogError(ex, "Failed to load interop assembly");
-			Raise(new(ModelLoaderState.Error));
+			Raise(new(ModelLoaderState.Error, errorMessage: GetUserFacingError(ex)));
 			throw;
 		}
+	}
+
+	private static string GetUserFacingError(Exception exception)
+	{
+		Exception root = exception;
+		while (root.InnerException != null)
+			root = root.InnerException;
+
+		if (root is NotSupportedException
+			&& root.Message.IndexOf("Metadata file", StringComparison.OrdinalIgnoreCase) >= 0)
+		{
+			return "This Raid version uses a newer Unity metadata format that Raid Toolkit does not support yet. "
+				+ "The toolkit will remain open, but game integration is disabled.";
+		}
+
+		return "Raid Toolkit could not load the game model. The toolkit will remain open; see the log for details.";
 	}
 
 	public static PlariumPlayAdapter.GameInfo GetGameInfo()
@@ -186,8 +202,8 @@ public class ModelLoader : IModelLoader
 
 	private void BuildAssembly(PlariumPlayAdapter.GameInfo gameInfo, string dllPath)
 	{
-		string metadataPath = Path.Combine(gameInfo.InstallPath!, gameInfo.Version!, @"Raid_Data\il2cpp_data\Metadata\global-metadata.dat");
-		string gasmPath = Path.Combine(gameInfo.InstallPath!, gameInfo.Version!, @"GameAssembly.dll");
+		string metadataPath = Path.Combine(gameInfo.InstallPath!, @"Raid_Data\il2cpp_data\Metadata\global-metadata.dat");
+		string gasmPath = Path.Combine(gameInfo.InstallPath!, @"GameAssembly.dll");
 		string? dllDir = Path.GetDirectoryName(dllPath);
 		if (!string.IsNullOrEmpty(dllDir))
 			Directory.CreateDirectory(dllDir);

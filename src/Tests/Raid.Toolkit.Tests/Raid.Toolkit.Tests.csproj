@@ -22,12 +22,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\..\Application\Raid.Toolkit.ExtensionHost\Raid.Toolkit.ExtensionHost.csproj" />
-        <ProjectReference Include="..\..\Application\Raid.Toolkit\Raid.Toolkit.csproj" />
-        <ProjectReference Include="..\..\Common\Common.csproj" />
-        <ProjectReference Include="..\..\Extensibility.Host\Extensibility.Host.csproj" />
-        <ProjectReference Include="..\..\Extensibility.Tasks\Extensibility.Tasks.csproj" />
-        <ProjectReference Include="..\..\Extensibility\Extensibility.csproj" />
+        <ProjectReference Include="..\..\Loader\Loader.csproj" />
     </ItemGroup>
 
 </Project>

@@ -64,9 +64,9 @@
       },
       "Il2CppToolkit.Injection.Client": {
         "type": "Direct",
-        "requested": "[2.0.145-alpha, )",
-        "resolved": "2.0.145-alpha",
-        "contentHash": "Xxwyf4aQAozYjeuVbzfEgw2lBD1MbFq9E2z8aMNSzKFECitZJOJC3yA2Ch6emKE58wb+z5Hy2vr35UoMMq591g==",
+        "requested": "[2.1.1-alpha, )",
+        "resolved": "2.1.1-alpha",
+        "contentHash": "p0oDpYvYb5jWtKid9KkHr1xXGBkd+3rph9iSlYL4WbiHnH9ap1Lr2d9XCZrAJhzL6ZWZgnN+DTJp2Jdd3Ism1A==",
         "dependencies": {
           "Google.Protobuf": "3.21.1",
           "Grpc.Net.Client": "2.46.0"
@@ -286,36 +286,36 @@
       },
       "Il2CppToolkit.Common": {
         "type": "Transitive",
-        "resolved": "2.0.134-alpha",
-        "contentHash": "nurKHwSA3sFDNJgi72CTqxMc2ErdUM2PGqOr/l0PcLJ+SK4uUd2vQjv3EY1VWpkZuyeea2t4607vzz9uXfcLXQ==",
+        "resolved": "2.1.1-alpha",
+        "contentHash": "sOxjUBnqVdaBBXfIMKbNp7DMsLv0B0ncUvVTzdhfAI7YB+T3EQ7W/L54x2ruKIJCisuXEG4ddMmhc5mD5CRlOQ==",
         "dependencies": {
           "System.Memory": "4.5.5"
         }
       },
       "Il2CppToolkit.Metadata": {
         "type": "Transitive",
-        "resolved": "2.0.134-alpha",
-        "contentHash": "Y1TXg49753GAdIF77Y1rVcMoTVdg/kaseB4YlpC4KkA2lfpIlRe3i9pKX+puJ5X7XdhYyGq/2n8zBQHD95GLqA==",
+        "resolved": "2.1.1-alpha",
+        "contentHash": "7w7Ltshxg50T/I918wAfD+JzsoFiG7702g2Sy+LYKdsAsCCzu/8xYihi1aXQb1Ediu9VLk+FDIXtcQL815MsPw==",
         "dependencies": {
-          "Il2CppToolkit.Common": "2.0.134-alpha"
+          "Il2CppToolkit.Common": "2.1.1-alpha"
         }
       },
       "Il2CppToolkit.ReverseCompiler": {
         "type": "Transitive",
-        "resolved": "2.0.134-alpha",
-        "contentHash": "LDl9gc4DI1pfcrU045GjiVV0QYCE+ULgMrD5GbjlSMonku3JMFO7UWV3XiVBwBSu+NST/3+z0/7BOtCq5ACOyw==",
+        "resolved": "2.1.1-alpha",
+        "contentHash": "0rqVu4qKEvoVCsLNs3R2ECfztN/XANcPCbfTkX0fSmc/1I5nf+EmBwmQkv88WWd+gLOOSuU3FH3bHEhsoWVxGg==",
         "dependencies": {
-          "Il2CppToolkit.Common": "2.0.134-alpha",
-          "Il2CppToolkit.Metadata": "2.0.134-alpha"
+          "Il2CppToolkit.Common": "2.1.1-alpha",
+          "Il2CppToolkit.Metadata": "2.1.1-alpha"
         }
       },
       "Il2CppToolkit.Runtime": {
         "type": "Transitive",
-        "resolved": "2.0.134-alpha",
-        "contentHash": "V2yMVwY7wbBd3EiBSI2afKfN3xE8KdiXtIdSVazT7LxtLgDunBP84Ayu/DjmTSXon58fZGO4lnDgGcPvY4GDiQ==",
+        "resolved": "2.1.1-alpha",
+        "contentHash": "pRs8tJOsEruHTYuED1k1u5uXSKvyS0r3bA3UYNzmWmRtHaL55GXIgRdx0Gcbqd2Yv+ZfyqRlXGGrqPP9nkqpbA==",
         "dependencies": {
-          "Il2CppToolkit.Common": "2.0.134-alpha",
-          "Il2CppToolkit.Injection.Client": "2.0.145-alpha",
+          "Il2CppToolkit.Common": "2.1.1-alpha",
+          "Il2CppToolkit.Injection.Client": "2.1.1-alpha",
           "ProcessMemoryUtilities.Net": "1.3.4",
           "System.Memory": "4.5.5",
           "Vestris.ResourceLib": "2.1.0"
@@ -323,13 +323,13 @@
       },
       "Il2CppToolkit.Target.NetCore": {
         "type": "Transitive",
-        "resolved": "2.0.134-alpha",
-        "contentHash": "ozXvx1/IDefOCGA+svDtoe5ZLgDUhB/cq7e2W5C9YPJYuleJMNv48d6mq5AXOo8ULSWtg9MGxC3Dqh1t1EBI2w==",
+        "resolved": "2.1.1-alpha",
+        "contentHash": "PmRwPqaH0vTbiMhy+X1QidqOtCczoNHyw7ogr7AED55+c1PVDu2g0p4m+ommc/hf42q/icUFu5h5cLV3blWV3A==",
         "dependencies": {
-          "Il2CppToolkit.Common": "2.0.134-alpha",
-          "Il2CppToolkit.Metadata": "2.0.134-alpha",
-          "Il2CppToolkit.ReverseCompiler": "2.0.134-alpha",
-          "Il2CppToolkit.Runtime": "2.0.134-alpha",
+          "Il2CppToolkit.Common": "2.1.1-alpha",
+          "Il2CppToolkit.Metadata": "2.1.1-alpha",
+          "Il2CppToolkit.ReverseCompiler": "2.1.1-alpha",
+          "Il2CppToolkit.Runtime": "2.1.1-alpha",
           "Mono.Cecil": "0.11.4",
           "Vestris.ResourceLib": "2.1.0"
         }
@@ -1591,9 +1591,9 @@
         "dependencies": {
           "Microsoft.Extensions.Logging.Abstractions": "[6.0.0, )",
           "Raid.Toolkit.Common": "[1.0.0, )",
-          "il2cpptoolkit.common": "[2.0.134-alpha, )",
-          "il2cpptoolkit.metadata": "[2.0.134-alpha, )",
-          "il2cpptoolkit.runtime": "[2.0.134-alpha, )"
+          "il2cpptoolkit.common": "[2.1.1-alpha, )",
+          "il2cpptoolkit.metadata": "[2.1.1-alpha, )",
+          "il2cpptoolkit.runtime": "[2.1.1-alpha, )"
         }
       },
       "Raid.Toolkit.Extensibility.Host": {
@@ -1607,11 +1607,11 @@
           "Raid.Toolkit.Extensibility": "[1.0.0, )",
           "Raid.Toolkit.Loader": "[1.0.0, )",
           "System.Threading.Tasks.Dataflow": "[7.0.0, )",
-          "il2cpptoolkit.common": "[2.0.134-alpha, )",
-          "il2cpptoolkit.metadata": "[2.0.134-alpha, )",
-          "il2cpptoolkit.reversecompiler": "[2.0.134-alpha, )",
-          "il2cpptoolkit.runtime": "[2.0.134-alpha, )",
-          "il2cpptoolkit.target.netcore": "[2.0.134-alpha, )"
+          "il2cpptoolkit.common": "[2.1.1-alpha, )",
+          "il2cpptoolkit.metadata": "[2.1.1-alpha, )",
+          "il2cpptoolkit.reversecompiler": "[2.1.1-alpha, )",
+          "il2cpptoolkit.runtime": "[2.1.1-alpha, )",
+          "il2cpptoolkit.target.netcore": "[2.1.1-alpha, )"
         }
       },
       "Raid.Toolkit.Loader": {
@@ -1620,20 +1620,20 @@
           "Microsoft.Win32.Registry": "[5.0.0, )",
           "Newtonsoft.Json": "[13.0.3, )",
           "Raid.Toolkit.Common": "[1.0.0, )",
-          "il2cpptoolkit.common": "[2.0.134-alpha, )",
-          "il2cpptoolkit.metadata": "[2.0.134-alpha, )",
-          "il2cpptoolkit.reversecompiler": "[2.0.134-alpha, )",
-          "il2cpptoolkit.runtime": "[2.0.134-alpha, )",
-          "il2cpptoolkit.target.netcore": "[2.0.134-alpha, )"
+          "il2cpptoolkit.common": "[2.1.1-alpha, )",
+          "il2cpptoolkit.metadata": "[2.1.1-alpha, )",
+          "il2cpptoolkit.reversecompiler": "[2.1.1-alpha, )",
+          "il2cpptoolkit.runtime": "[2.1.1-alpha, )",
+          "il2cpptoolkit.target.netcore": "[2.1.1-alpha, )"
         }
       }
     },
     "net6.0-windows10.0.19041/win10-x64": {
       "Il2CppToolkit.Injection.Client": {
         "type": "Direct",
-        "requested": "[2.0.145-alpha, )",
-        "resolved": "2.0.145-alpha",
-        "contentHash": "Xxwyf4aQAozYjeuVbzfEgw2lBD1MbFq9E2z8aMNSzKFECitZJOJC3yA2Ch6emKE58wb+z5Hy2vr35UoMMq591g==",
+        "requested": "[2.1.1-alpha, )",
+        "resolved": "2.1.1-alpha",
+        "contentHash": "p0oDpYvYb5jWtKid9KkHr1xXGBkd+3rph9iSlYL4WbiHnH9ap1Lr2d9XCZrAJhzL6ZWZgnN+DTJp2Jdd3Ism1A==",
         "dependencies": {
           "Google.Protobuf": "3.21.1",
           "Grpc.Net.Client": "2.46.0"

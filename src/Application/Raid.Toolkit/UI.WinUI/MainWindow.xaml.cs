@@ -130,8 +130,10 @@ namespace Raid.Toolkit.UI.WinUI
 						break;
 					case ModelLoaderState.Error:
 						{
-							// TODO: click to close experience
-							LoadMessage.Text = "An error occurred";
+							LoadMessage.Text = e.ErrorMessage ?? "Raid Toolkit could not load the game model.";
+							LoadStatus.Text = "Game integration unavailable";
+							LoadProgress.IsIndeterminate = false;
+							LoadProgress.Value = 0;
 						}
 						break;
 					default:

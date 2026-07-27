@@ -26,8 +26,10 @@ public class TaskProgress
 public class ModelLoaderEventArgs : EventArgs
 {
 	public TaskProgress? Progress { get; set; }
+	public string? ErrorMessage { get; set; }
 	public ModelLoaderState LoadState { get; set; }
-	public ModelLoaderEventArgs(ModelLoaderState state, TaskProgress? progress = null) => (LoadState, Progress) = (state, progress);
+	public ModelLoaderEventArgs(ModelLoaderState state, TaskProgress? progress = null, string? errorMessage = null)
+		=> (LoadState, Progress, ErrorMessage) = (state, progress, errorMessage);
 }
 
 public class ModelLoaderOptions

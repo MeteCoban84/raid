@@ -18,6 +18,7 @@ public class RuntimeManagerServer : ApiServer<IRuntimeManager>, IRuntimeManager,
 	private class ProcessState
 	{
 		public int ProcessId { get; set; }
+		public DateTime NextAttemptUtc { get; set; }
 		[MemberNotNullWhen(true, nameof(Descriptor), nameof(RuntimeContext))]
 		public bool IsInjected => RuntimeContext != null && Descriptor != null;
 		public InjectedRuntimeDescriptor? Descriptor { get; set; }
@@ -27,7 +28,8 @@ public class RuntimeManagerServer : ApiServer<IRuntimeManager>, IRuntimeManager,
 	private readonly Dictionary<int, ProcessState> ProcessStates = new();
 	private readonly Dictionary<string, InjectedRuntimeDescriptor> InjectedRuntimes = new();
 	private readonly IServerApplication? ServerApplication;
-	private bool IsRunning = false;
+	private CancellationTokenSource? WorkerCancellation;
+	private Task? WorkerTask;
 
 	public event EventHandler<RuntimeAddedEventArgs>? OnAdded;
 	public event EventHandler<RuntimeRemovedEventArgs>? OnRemoved;
@@ -43,25 +45,36 @@ public class RuntimeManagerServer : ApiServer<IRuntimeManager>, IRuntimeManager,
 		return Task.FromResult(InjectedRuntimes.Values.ToArray());
 	}
 
-	public async Task StartAsync(CancellationToken cancellationToken)
+	public Task StartAsync(CancellationToken cancellationToken)
 	{
 		ServerApplication?.RegisterApiServer(this);
-		IsRunning = true;
-		await Task.Run(ServiceWorker, cancellationToken);
+		WorkerCancellation = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+		WorkerTask = ServiceWorker(WorkerCancellation.Token);
+		return Task.CompletedTask;
 	}
 
-	private async void ServiceWorker()
+	private async Task ServiceWorker(CancellationToken cancellationToken)
 	{
-		if (!IsRunning)
-			return;
+		while (!cancellationToken.IsCancellationRequested)
+		{
+			try
+			{
+				RefreshProcesses();
+			}
+			catch (Exception ex)
+			{
+				Logger.LogError(ex, "Failed while checking for Raid processes.");
+			}
 
-		RefreshProcesses();
-
-		if (IsRunning)
-			await Task.Delay(500);
-
-		if (IsRunning)
-			_ = Task.Run(ServiceWorker);
+			try
+			{
+				await Task.Delay(500, cancellationToken);
+			}
+			catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+			{
+				break;
+			}
+		}
 	}
 
 	private void RefreshProcesses()
@@ -73,10 +86,15 @@ public class RuntimeManagerServer : ApiServer<IRuntimeManager>, IRuntimeManager,
 		List<int> removedProcessIds = new();
 		foreach (var processState in ProcessStates.Values)
 		{
-			if (processState.IsInjected && !processMap.ContainsKey(processState.ProcessId))
+			if (!processMap.ContainsKey(processState.ProcessId))
 			{
 				removedProcessIds.Add(processState.ProcessId);
-				OnRemoved?.Invoke(this, new(processState.Descriptor));
+				if (processState.IsInjected)
+				{
+					InjectedRuntimes.Remove(processState.Descriptor.Id);
+					OnRemoved?.Invoke(this, new(processState.Descriptor));
+					processState.RuntimeContext.Dispose();
+				}
 			}
 		}
 
@@ -99,9 +117,10 @@ public class RuntimeManagerServer : ApiServer<IRuntimeManager>, IRuntimeManager,
 			if (state.IsInjected)
 				continue;
 
-			state.RuntimeContext = new Il2CsRuntimeContext(process);
+			if (state.NextAttemptUtc > DateTime.UtcNow)
+				continue;
 
-			if (!state.IsInjected)
+			try
 			{
 				// V3 TODO: Generate a different ID than process Id?
 				Il2CsRuntimeContext context = new(process);
@@ -113,12 +132,38 @@ public class RuntimeManagerServer : ApiServer<IRuntimeManager>, IRuntimeManager,
 				InjectedRuntimes.Add(descriptor.Id, descriptor);
 				OnAdded?.Invoke(this, new RuntimeAddedEventArgs(descriptor));
 			}
+			catch (Exception ex)
+			{
+				state.RuntimeContext?.Dispose();
+				state.RuntimeContext = null;
+				state.Descriptor = null;
+				state.NextAttemptUtc = DateTime.UtcNow.AddSeconds(10);
+				Logger.LogWarning(ex,
+					"Could not connect to Raid process {ProcessId}. Another attempt will be made automatically.",
+					process.Id);
+			}
 		}
+
+		foreach (Process process in processes)
+			process.Dispose();
 	}
 
-	public Task StopAsync(CancellationToken cancellationToken)
+	public async Task StopAsync(CancellationToken cancellationToken)
 	{
-		IsRunning = false;
-		return Task.CompletedTask;
+		WorkerCancellation?.Cancel();
+		if (WorkerTask != null)
+		{
+			try
+			{
+				await WorkerTask;
+			}
+			catch (OperationCanceledException) { }
+		}
+
+		foreach (ProcessState state in ProcessStates.Values)
+			state.RuntimeContext?.Dispose();
+		ProcessStates.Clear();
+		InjectedRuntimes.Clear();
+		WorkerCancellation?.Dispose();
 	}
 }
